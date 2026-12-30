@@ -17,10 +17,10 @@ def save_deadlines(deadlines):
 
 def show_deadlines(deadlines):
     if not deadlines:
-        print("No deadlines found.")
+        print("\nNo deadlines found.\n")
         return
 
-    print("\n--- Your Deadlines ---")
+    print("\n--- Your Deadlines ---\n")
     for i, item in enumerate(deadlines, start=1):
         status = "✅" if item["done"] else "⏳"
         print (f"{i}. [{status}] {item['title']} (Due: {item['due']})")
@@ -32,6 +32,20 @@ def add_deadline(deadlines):
 
     deadlines.append({"title": title, "due": due, "done": False})
     save_deadlines(deadlines)
+    print()
+
+def delete_deadline(deadlines):
+    try:
+        choice = int(input("Enter a number to delete: "))
+        # Make sure of valid choice
+        if 1 <= choice <= len(deadlines):
+            del deadlines[choice - 1]
+        else:
+            print("Invalid number\n")
+    except ValueError:
+        # Error if the user types a letter instead of a number
+        print("Enter a valid number.\n")
+     
     print()
 
 def mark_done(deadlines):
@@ -59,7 +73,8 @@ def main():
         print("1. View deadlines")
         print("2. Add deadline")
         print("3. Mark deadline as done")
-        print("$. Quit")
+        print("4. Delete deadline")
+        print("9. Quit")
         choice = input("Choose an option (1-4): ").strip()
 
         if choice == "1":
@@ -69,6 +84,8 @@ def main():
         elif choice == "3":
             mark_done(deadlines)
         elif choice == "4":
+            delete_deadline(deadlines)
+        elif choice == "9":
             print("Goodbye!")
             break
         else: print("Invalid option, try again\n")
